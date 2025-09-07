@@ -1,0 +1,18 @@
+1. Initialize database
+- docker exec -it airflow_webserver airflow db init
+- docker exec -it airflow_webserver airflow users create \
+    --username admin --password admin \
+    --firstname Admin --lastname User \
+    --role Admin --email admin@example.com
+
+1.5 (Optional) Add username for spark master
+- Access container terminal with root
+- Run:
+echo "sparkuser:x:1001:1001::/home/sparkuser:/bin/bash" | tee -a /etc/passwd
+
+2. Running Spark (Test spark submit)
+- docker exec -it spark-master /bin/bash
+    spark-submit --master spark://spark-master:7077 \
+    --deploy-mode client \
+    --class org.apache.spark.examples.SparkPi \
+    examples/jars/spark-examples_2.12-3.5.1.jar 10
